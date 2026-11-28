@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+work/
+out/
+*.pdf
+*.png
+*.jpg
+!assets/templates/*.jpg
+.DS_Store
+Thumbs.db

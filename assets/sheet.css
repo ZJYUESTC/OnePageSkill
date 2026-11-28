@@ -1,0 +1,144 @@
+/* ============================================================
+   一页纸开卷速查 · 基础样式（A4 三栏 / 白底黑字）
+   用法：
+     <link rel="stylesheet" href="sheet.css">  或直接内联
+     构建脚本会覆盖 :root 里的 --fs 与 --pad
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 8mm 6.5mm 6mm 6.5mm;   /* 顶 右 底 左；按模板改 */
+}
+
+:root {
+  --fs: 8.0pt;        /* 正文字号，构建脚本按 0.05 步进覆盖 */
+  --pad: 81mm;        /* 第 1 页顶部让位高度 = content_start − 上边距 */
+  --cols: 3;          /* 栏数：2/3/4，构建脚本按知识总量自动选 */
+  --ink: #000;
+  --sub: #555;
+  --line: #000;
+  --soft: #f4f6f8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: var(--fs);
+  line-height: 1.30;
+}
+
+/* 第 1 页顶部让位：模板表头 + 注意事项 */
+.pad { height: var(--pad); }
+
+/* 顶部数值速查：3 行以内，右侧给印章让位
+   注意：max-width 同时约束文字与下边框线；若只限文字不限边框，
+   那条细线会横穿右上角红章（模板实测章从 x≈148.7mm 起）。 */
+.qr {
+  font-size: calc(var(--fs) - 1.4pt);
+  line-height: 1.26;
+  padding-bottom: 0.5mm;
+  margin-bottom: 1mm;
+  border-bottom: 0.6px solid var(--line);
+  max-width: 132mm;   /* 速查块右端 ≤139mm，避开红章；能占满就占满，别提前换行 */
+  overflow: hidden;
+}
+
+/* 三栏正文 */
+.cols {
+  column-count: var(--cols);
+  column-gap: 3mm;
+  column-rule: 0.35px solid var(--line);
+}
+
+/* 节：允许跨栏拆分（整节 avoid 会在栏底留下大洞）；
+   只在标题上禁止孤行，正文行自身仍 avoid。 */
+.sec {
+  break-inside: auto;
+  margin: 0 0 0.85mm;
+}
+
+h2 {
+  font-size: calc(var(--fs) + 0.15pt);
+  font-weight: 700;
+  margin: 0 0 0.5mm;
+  padding: 0 0 0.3mm;
+  border-bottom: 0.9px solid var(--line);
+  letter-spacing: 0.2px;
+  break-after: avoid;
+}
+
+/* 要点行：悬挂缩进，符号对齐 */
+.row {
+  margin: 0 0 0.26mm;
+  text-indent: -2.3mm;
+  padding-left: 2.3mm;
+  break-inside: avoid;
+}
+
+.row b { font-weight: 700; }
+
+/* 符号 */
+.k { font-weight: 700; }   /* ■ 主结论 */
+.s { font-weight: 700; }   /* ◆ 二级结论 */
+
+/* 重点：加粗 + 下划线，不用颜色 */
+.hl { font-weight: 700; text-decoration: underline; text-underline-offset: 1px; }
+
+/* 公式块：浅灰底 + 左侧黑线（禁止深色实心块） */
+.formula,
+.box {
+  background: var(--soft);
+  border-left: 1.3px solid var(--line);
+  padding: 0.4mm 0 0.4mm 1.6mm;
+  margin: 0.5mm 0 0.8mm;
+  font-family: "Cambria Math", "Times New Roman", "Microsoft YaHei", serif;
+}
+
+/* 小图 */
+.fig { margin: 0.5mm 0 0.7mm; break-inside: avoid; }
+.fig svg { width: 100%; height: auto; display: block; }
+.figcap { font-size: calc(var(--fs) - 1.6pt); text-align: center; margin-top: 0.2mm; color: var(--sub); }
+
+/* 表格 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.4mm 0 0.7mm;
+  font-size: calc(var(--fs) - 0.7pt);
+}
+th, td {
+  border: 0.5px solid var(--line);
+  padding: 0.15mm 0.4mm;
+  text-align: center;
+}
+th { font-weight: 700; background: var(--soft); }
+
+/* 变量（拉丁斜体，CJK 保持正体） */
+.m,
+i {
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-style: italic;
+}
+.m:lang(zh), .m cn { font-style: normal; }
+
+/* 注释 */
+.note { font-size: calc(var(--fs) - 1.2pt); color: var(--sub); }
+
+/* 分页 */
+.pagebreak { break-before: page; }
+
+/* 打印时保证白底 */
+@media print {
+  body { background: #fff; }
+  .cols { column-rule-color: #000; }
+}

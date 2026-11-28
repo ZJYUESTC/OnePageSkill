@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一页纸开卷速查</title>
+<!--
+  使用说明：
+  1. 本文件是骨架，直接把内容和节复制进去；
+  2. 构建脚本会覆盖 :root 里的 --fs 与 --pad；
+  3. 第 1 页顶部 .pad 是给模板表头让位，不要删；
+  4. 顶部 .qr 是数值速查块（可删）；右侧 max-width 给印章让位，按模板调；
+  5. 编号全文连续，从 1 开始，不重置。
+-->
+<style>
+@page { size: A4; margin: 8mm 6.5mm 6mm 6.5mm; }
+:root { --fs: 8.0pt; --pad: 81mm; --cols: 3; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#fff; color:#000; -webkit-print-color-adjust:exact; }
+body {
+  font-family: "Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: var(--fs); line-height: 1.30;
+}
+.pad { height: var(--pad); }
+.qr {
+  font-size: calc(var(--fs) - 1.4pt); line-height:1.26;
+  padding-bottom:.5mm; margin-bottom:1mm; border-bottom:.6px solid #000;
+  max-width: 132mm;
+}
+.cols { column-count:var(--cols); column-gap:3mm; column-rule:.35px solid #000; }
+.sec { break-inside: auto; margin:0 0 .85mm; }
+h2 {
+  font-size: calc(var(--fs) + .15pt); font-weight:700;
+  margin:0 0 .5mm; padding:0 0 .3mm;
+  border-bottom:.9px solid #000; break-after:avoid;
+}
+.row { margin:0 0 .26mm; text-indent:-2.3mm; padding-left:2.3mm; break-inside:avoid; }
+.k,.s { font-weight:700; }
+.hl { font-weight:700; text-decoration:underline; text-underline-offset:1px; }
+.formula,.box {
+  background:#f4f6f8; border-left:1.3px solid #000;
+  padding:.4mm 0 .4mm 1.6mm; margin:.5mm 0 .8mm;
+  font-family:"Cambria Math","Times New Roman",serif;
+}
+.fig { margin:.5mm 0 .7mm; break-inside:avoid; }
+.fig svg { width:100%; height:auto; display:block; }
+.figcap { font-size:calc(var(--fs) - 1.6pt); text-align:center; margin-top:.2mm; color:#555; }
+table { border-collapse:collapse; width:100%; margin:.4mm 0 .7mm; font-size:calc(var(--fs) - .7pt); }
+th,td { border:.5px solid #000; padding:.15mm .4mm; text-align:center; }
+th { font-weight:700; background:#f4f6f8; }
+.m { font-family:"Cambria Math","Times New Roman",serif; font-style:italic; }
+.note { font-size:calc(var(--fs) - 1.2pt); color:#555; }
+</style>
+</head>
+<body>
+
+<!-- 顶部数值速查：只放算起来慢又高频的值，3 行以内 -->
+<div class="qr">
+  <b>速查</b> 常数/对数值…
+</div>
+
+<!-- 第 1 页给模板表头让位，不要删 -->
+<div class="pad"></div>
+
+<div class="cols">
+
+  <section class="sec">
+    <h2>1　第一节标题</h2>
+    <div class="row"><span class="k">■</span> <b>定义</b>：……</div>
+    <div class="formula">公式 = ……</div>
+    <div class="row"><span class="s">◆</span> 性质：……</div>
+  </section>
+
+  <section class="sec">
+    <h2>2　第二节标题</h2>
+    <div class="row"><span class="k">■</span> 步骤：① … ② … ③ …</div>
+    <div class="row"><span class="s">◆</span> 易错：……</div>
+  </section>
+
+  <!-- 需要换页时用：<div class="pagebreak"></div> -->
+
+</div>
+</body>
+</html>

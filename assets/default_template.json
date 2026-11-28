@@ -1,0 +1,25 @@
+{
+  "name": "uestc-openbook-prep",
+  "description": "电子科技大学《开卷考试预备纸》：A4 正反两面，第 1 页顶部有标题、身份栏、红色印章与注意事项，正文从其下方开始；第 2 页为空白背面。",
+  "template_image": "assets/templates/uestc-openbook-prep.jpg",
+  "spec": "assets/templates/uestc-openbook-prep.spec.json",
+  "page": "A4",
+  "page_mm": [210, 297],
+  "pages": 2,
+  "margins_mm": { "top": 8, "right": 6.5, "bottom": 6, "left": 6.5 },
+  "content_start_mm_page1": 89,
+  "pad_mm": 81,
+  "measured": {
+    "header_ink_end_mm": 85.0,
+    "seal_bbox_mm": [148.7, 14.4, 192.4, 57.0]
+  },
+  "seal_zone_mm": { "x_min": 145, "x_max": 206, "y_min": 0, "y_max": 60 },
+  "quick_ref": { "y_min_mm": 4, "y_max_mm": 18, "x_max_mm": 140 },
+  "quick_ref_max_width_mm": 132,
+  "notes": [
+    "pad = content_start_mm_page1 - margins_mm.top = 89 - 8 = 81mm",
+    "第 2 页整页可用，只需避开 6mm 页边距",
+    "顶部速查块右端不要超过 140mm，避开红章；边框线也要限宽",
+    "打印：A4、100%、双面短边翻页"
+  ]
+}

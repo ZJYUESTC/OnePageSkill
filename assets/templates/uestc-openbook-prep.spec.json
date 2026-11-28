@@ -1,0 +1,35 @@
+{
+  "name": "uestc-openbook-prep",
+  "description": "电子科技大学《开卷考试预备纸》扫描件实测参数：A4 正反两面，第 1 页含标题、身份栏、右上红章、注意事项；第 2 页空白。",
+  "template_image": "assets/templates/uestc-openbook-prep.jpg",
+  "page_mm": [210, 297],
+  "measured": {
+    "header_ink_end_mm": 85.0,
+    "suggested_content_start_mm": 88.0,
+    "seal_bbox_mm": [148.7, 14.4, 192.4, 57.0],
+    "content_bottom_mm": 291.0,
+    "measured_with": "scripts/measure_template.py --margin-mm 3",
+    "note": "自动测量值留 3mm 余量；实际排版建议再留 1–2mm，取 89mm"
+  },
+  "recommended": {
+    "content_start_mm_page1": 89,
+    "pad_mm": 81,
+    "margins_mm": { "top": 8, "right": 6.5, "bottom": 6, "left": 6.5 },
+    "quick_ref": {
+      "y_min_mm": 4,
+      "y_max_mm": 18,
+      "x_max_mm": 140,
+      "note": "速查块放在标题上方的空白带；右端必须 <140mm，否则压到红章（章 x 从 148.7 起）。边框线也要一起限宽。"
+    }
+  },
+  "checks": [
+    "overlay_check.py --safe-y-mm 89 --allow-band 0,3,140,18",
+    "安全线以上墨点扣掉允许带后应为 0",
+    "速查块的下边框线也必须限制在 140mm 内，否则一条细线横穿印章"
+  ],
+  "notes": [
+    "pad = content_start_mm_page1 − margins_mm.top = 89 − 8 = 81mm",
+    "第 2 页整页可用，只需留 6mm 页边距",
+    "打印：A4、100%、双面短边翻页"
+  ]
+}
